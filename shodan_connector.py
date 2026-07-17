@@ -158,7 +158,7 @@ class ShodanConnector(BaseConnector):
                 **kwargs,
             )
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"), resp_json)
+            return RetVal(action_result.set_status(phantom.APP_ERROR, format_connection_error(e)), resp_json)
 
         return self._process_response(r, action_result)
 

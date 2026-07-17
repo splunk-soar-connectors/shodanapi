@@ -27,3 +27,8 @@ def is_valid_search_parameter(value):
 def should_verify_server_cert(config):
     """Default TLS server certificate verification to enabled."""
     return config.get("verify_server_cert", True)
+
+
+def format_connection_error(error):
+    """Describe a transport failure without rendering its potentially secret URL."""
+    return f"Error Connecting to server. Details: {type(error).__name__}"
