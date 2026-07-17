@@ -258,6 +258,9 @@ class ShodanConnector(BaseConnector):
 
         parameter_to_search = param["parameter_to_search"]
 
+        if not is_valid_search_parameter(parameter_to_search):
+            return action_result.set_status(phantom.APP_ERROR, "Invalid search parameter")
+
         ret_val, response = self._make_rest_call(f"/shodan/host/search/{parameter_to_search}", action_result, params=None, headers=None)
 
         if phantom.is_fail(ret_val):

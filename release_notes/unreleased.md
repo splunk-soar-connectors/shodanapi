@@ -1,3 +1,3 @@
 **Unreleased**
 
-* - chore: Refresh development tooling.
+* - Restricted search-parameter requests to the documented facets and filters endpoints.

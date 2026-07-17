@@ -16,3 +16,9 @@
 SHODAN_BASE_URL = "https://api.shodan.io"
 SHODAN_API_KEY = "api_key"  # pragma: allowlist secret
 SHODAN_DEFAULT_TIMEOUT = "30"
+SHODAN_ALLOWED_SEARCH_PARAMETERS = frozenset({"facets", "filters"})
+
+
+def is_valid_search_parameter(value):
+    """Return whether a search-parameter value maps to an allowed endpoint."""
+    return value in SHODAN_ALLOWED_SEARCH_PARAMETERS
