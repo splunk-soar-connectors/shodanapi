@@ -1,9 +1,9 @@
 # Shodan
 
-Publisher: Splunk Community \
-Connector Version: 1.0.2 \
-Product Vendor: Shodan \
-Product Name: Shodan Search Engine \
+Publisher: Splunk Community <br>
+Connector Version: 1.0.2 <br>
+Product Vendor: Shodan <br>
+Product Name: Shodan Search Engine <br>
 Minimum Product Version: 6.0.2
 
 This app integrates with the Shodan Search engine. It supports search and on-demand scanning APIs
@@ -18,25 +18,25 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
-[search ip](#action-search-ip) - Returns all services that have been found on the given host IP \
-[host count](#action-host-count) - Search Shodan without Results \
-[search shodan](#action-search-shodan) - Search Shodan using the same query syntax as the website and use facets to get summary information for different properties \
-[search parameter](#action-search-parameter) - List all search facets, filters \
-[search token](#action-search-token) - Break the search query into tokens \
-[scan ports](#action-scan-ports) - List all ports that Shodan is crawling on the Internet \
-[scan protocols](#action-scan-protocols) - List all protocols that can be used when performing on-demand Internet scans via Shodan \
-[scan ip only](#action-scan-ip-only) - Request Shodan to crawl an IP/ netblock \
-[scan ip services](#action-scan-ip-services) - A pipe-separated list of IPs or netblocks (in CIDR notation) that should get crawled with services \
-[scan internet](#action-scan-internet) - Crawl the Internet for a specific port and protocol using Shodan \
-[scan status bulk](#action-scan-status-bulk) - Get list of all the created scans \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
+[search ip](#action-search-ip) - Returns all services that have been found on the given host IP <br>
+[host count](#action-host-count) - Search Shodan without Results <br>
+[search shodan](#action-search-shodan) - Search Shodan using the same query syntax as the website and use facets to get summary information for different properties <br>
+[search parameter](#action-search-parameter) - List all search facets, filters <br>
+[search token](#action-search-token) - Break the search query into tokens <br>
+[scan ports](#action-scan-ports) - List all ports that Shodan is crawling on the Internet <br>
+[scan protocols](#action-scan-protocols) - List all protocols that can be used when performing on-demand Internet scans via Shodan <br>
+[scan ip only](#action-scan-ip-only) - Request Shodan to crawl an IP/ netblock <br>
+[scan ip services](#action-scan-ip-services) - A pipe-separated list of IPs or netblocks (in CIDR notation) that should get crawled with services <br>
+[scan internet](#action-scan-internet) - Crawl the Internet for a specific port and protocol using Shodan <br>
+[scan status bulk](#action-scan-status-bulk) - Get list of all the created scans <br>
 [shodan scan individual](#action-shodan-scan-individual) - Get the status of a scan request
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -51,7 +51,7 @@ No Output
 
 Returns all services that have been found on the given host IP
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Parameters:
@@ -103,7 +103,7 @@ summary.total_objects_successful | numeric | | |
 
 Search Shodan without Results
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 This method behaves identical to "/shodan/host/search" with the only difference that this method does not return any host results, it only returns the total number of results that matched the query and any facet information that was requested. As a result this method does not consume query credits.
@@ -134,7 +134,7 @@ summary.total_objects_successful | numeric | | |
 
 Search Shodan using the same query syntax as the website and use facets to get summary information for different properties
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Requirements
@@ -206,7 +206,7 @@ summary.total_objects_successful | numeric | | |
 
 List all search facets, filters
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 This method returns a list of facets that can be used to get a breakdown of the top values for a property or search filters that can be used in the search query.
@@ -233,7 +233,7 @@ summary.total_objects_successful | numeric | | |
 
 Break the search query into tokens
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 This method lets you determine which filters are being used by the query string and what parameters were provided to the filters.
@@ -263,7 +263,7 @@ summary.total_objects_successful | numeric | | |
 
 List all ports that Shodan is crawling on the Internet
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 This method returns a list of port numbers that the crawlers are looking for.
@@ -287,7 +287,7 @@ summary.total_objects_successful | numeric | | |
 
 List all protocols that can be used when performing on-demand Internet scans via Shodan
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 This method returns an object containing all the protocols that can be used when launching an Internet scan.
@@ -312,7 +312,7 @@ summary.total_objects_successful | numeric | | |
 
 Request Shodan to crawl an IP/ netblock
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Use this method to request Shodan to crawl a network.
@@ -346,7 +346,7 @@ summary.total_objects_successful | numeric | | |
 
 A pipe-separated list of IPs or netblocks (in CIDR notation) that should get crawled with services
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 By default, the Shodan crawlers will check all the standard ports it normally crawls. However, you can also provide the services, a specific list of ports/ protocols you'd like the crawlers to use. A service is defined as a [port, protocol] in this action.
@@ -383,7 +383,7 @@ summary.total_objects_successful | numeric | | |
 
 Crawl the Internet for a specific port and protocol using Shodan
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Use this method to request Shodan to crawl the Internet for a specific port.
@@ -419,7 +419,7 @@ summary.total_objects_successful | numeric | | |
 
 Get list of all the created scans
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Returns a listing of all the on-demand scans that are currently active on the account.
@@ -451,7 +451,7 @@ summary.total_objects_successful | numeric | | |
 
 Get the status of a scan request
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Check the progress of a previously submitted scan request. Possible values for the status are:
@@ -484,7 +484,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

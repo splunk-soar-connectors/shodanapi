@@ -15,7 +15,7 @@
             "name": "Nikhilesh Chaudhari"
         }
     ],
-    "license": "Copyright (c) 2023-2025 Splunk Inc.",
+    "license": "Copyright (c) 2023-2026 Splunk Inc.",
     "app_version": "1.0.2",
     "utctime_updated": "2025-04-11T19:07:45.482436Z",
     "package_name": "phantom_shodan",
@@ -1232,16 +1232,12 @@
     "pip39_dependencies": {
         "wheel": [
             {
-                "module": "XlsxWriter",
-                "input_file": "wheels/py3/XlsxWriter-3.2.2-py3-none-any.whl"
-            },
-            {
                 "module": "click",
                 "input_file": "wheels/py3/click-8.1.8-py3-none-any.whl"
             },
             {
                 "module": "click_plugins",
-                "input_file": "wheels/shared/click_plugins-1.1.1-py2.py3-none-any.whl"
+                "input_file": "wheels/shared/click_plugins-1.1.1.2-py2.py3-none-any.whl"
             },
             {
                 "module": "colorama",
@@ -1250,6 +1246,34 @@
             {
                 "module": "shodan",
                 "input_file": "wheels/py3/shodan-1.28.0-py3-none-any.whl"
+            },
+            {
+                "module": "xlsxwriter",
+                "input_file": "wheels/py3/xlsxwriter-3.2.9-py3-none-any.whl"
+            }
+        ]
+    },
+    "pip313_dependencies": {
+        "wheel": [
+            {
+                "module": "click",
+                "input_file": "wheels/py3/click-8.4.2-py3-none-any.whl"
+            },
+            {
+                "module": "click_plugins",
+                "input_file": "wheels/shared/click_plugins-1.1.1.2-py2.py3-none-any.whl"
+            },
+            {
+                "module": "colorama",
+                "input_file": "wheels/shared/colorama-0.4.6-py2.py3-none-any.whl"
+            },
+            {
+                "module": "shodan",
+                "input_file": "wheels/py3/shodan-1.28.0-py3-none-any.whl"
+            },
+            {
+                "module": "xlsxwriter",
+                "input_file": "wheels/py3/xlsxwriter-3.2.9-py3-none-any.whl"
             }
         ]
     }
