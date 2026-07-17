@@ -29,6 +29,13 @@
             "data_type": "password",
             "required": true,
             "order": 0
+        },
+        "verify_server_cert": {
+            "description": "Verify the Shodan server certificate",
+            "data_type": "boolean",
+            "default": true,
+            "required": false,
+            "order": 1
         }
     },
     "actions": [

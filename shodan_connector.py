@@ -154,7 +154,7 @@ class ShodanConnector(BaseConnector):
             r = request_func(
                 url,
                 # auth=(username, password),  # basic authentication
-                verify=config.get("verify_server_cert", False),
+                verify=should_verify_server_cert(config),
                 **kwargs,
             )
         except Exception as e:

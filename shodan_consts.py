@@ -22,3 +22,8 @@ SHODAN_ALLOWED_SEARCH_PARAMETERS = frozenset({"facets", "filters"})
 def is_valid_search_parameter(value):
     """Return whether a search-parameter value maps to an allowed endpoint."""
     return value in SHODAN_ALLOWED_SEARCH_PARAMETERS
+
+
+def should_verify_server_cert(config):
+    """Default TLS server certificate verification to enabled."""
+    return config.get("verify_server_cert", True)

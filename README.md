@@ -15,6 +15,7 @@ This table lists the configuration variables required to operate Shodan. These v
 VARIABLE | REQUIRED | TYPE | DESCRIPTION
 -------- | -------- | ---- | -----------
 **api_key** | required | password | Shodan API Key |
+**verify_server_cert** | optional | boolean | Verify the Shodan server certificate |
 
 ### Supported Actions
 
