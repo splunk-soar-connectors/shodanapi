@@ -16,8 +16,8 @@
         }
     ],
     "license": "Copyright (c) 2023-2026 Splunk Inc.",
-    "app_version": "1.0.2",
-    "utctime_updated": "2025-04-11T19:07:45.482436Z",
+    "app_version": "1.0.3",
+    "utctime_updated": "2026-07-20T18:35:57.004707Z",
     "package_name": "phantom_shodan",
     "main_module": "shodan_connector.py",
     "min_phantom_version": "6.0.2",
