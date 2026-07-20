@@ -1,6 +1,6 @@
 # File: shodan_connector.py
 #
-# Copyright (c) 2023-2025 Splunk Inc.
+# Copyright (c) 2023-2026 Splunk Inc.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -154,11 +154,11 @@ class ShodanConnector(BaseConnector):
             r = request_func(
                 url,
                 # auth=(username, password),  # basic authentication
-                verify=config.get("verify_server_cert", False),
+                verify=should_verify_server_cert(config),
                 **kwargs,
             )
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"), resp_json)
+            return RetVal(action_result.set_status(phantom.APP_ERROR, format_connection_error(e)), resp_json)
 
         return self._process_response(r, action_result)
 
@@ -257,6 +257,9 @@ class ShodanConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         parameter_to_search = param["parameter_to_search"]
+
+        if not is_valid_search_parameter(parameter_to_search):
+            return action_result.set_status(phantom.APP_ERROR, "Invalid search parameter")
 
         ret_val, response = self._make_rest_call(f"/shodan/host/search/{parameter_to_search}", action_result, params=None, headers=None)
 
