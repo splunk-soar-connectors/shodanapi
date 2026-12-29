@@ -5,7 +5,12 @@ import json
 import unittest
 from pathlib import Path
 
-from shodan_consts import SHODAN_ALLOWED_SEARCH_PARAMETERS, format_connection_error, is_valid_search_parameter, should_verify_server_cert
+from shodan_consts import (
+    SHODAN_ALLOWED_SEARCH_PARAMETERS,
+    format_connection_error,
+    is_valid_search_parameter,
+    should_verify_server_cert,
+)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -22,9 +27,14 @@ class SearchParameterValidationTest(unittest.TestCase):
 
     def test_manifest_values_match_runtime_allowlist(self):
         manifest = json.loads((REPO_ROOT / "shodan.json").read_text())
-        action = next(action for action in manifest["actions"] if action["identifier"] == "search_parameter")
+        action = next(
+            action for action in manifest["actions"] if action["identifier"] == "search_parameter"
+        )
 
-        self.assertEqual(set(action["parameters"]["parameter_to_search"]["value_list"]), SHODAN_ALLOWED_SEARCH_PARAMETERS)
+        self.assertEqual(
+            set(action["parameters"]["parameter_to_search"]["value_list"]),
+            SHODAN_ALLOWED_SEARCH_PARAMETERS,
+        )
 
 
 class TLSVerificationTest(unittest.TestCase):
@@ -44,7 +54,9 @@ class ConnectionErrorTest(unittest.TestCase):
     def test_does_not_render_exception_text_containing_api_key(self):
         credential_value = "test-api-key"
 
-        message = format_connection_error(RuntimeError(f"request failed: https://api.shodan.io/api-info?key={credential_value}"))
+        message = format_connection_error(
+            RuntimeError(f"request failed: https://api.shodan.io/api-info?key={credential_value}")
+        )
 
         self.assertNotIn(credential_value, message)
         self.assertEqual(message, "Error Connecting to server. Details: RuntimeError")

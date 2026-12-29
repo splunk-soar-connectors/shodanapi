@@ -59,7 +59,10 @@ class ShodanConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, f"Empty response and no information in the header, Status code: {response.status_code}"),
+            action_result.set_status(
+                phantom.APP_ERROR,
+                f"Empty response and no information in the header, Status code: {response.status_code}",
+            ),
             None,
         )
 
@@ -89,14 +92,21 @@ class ShodanConnector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -141,7 +151,9 @@ class ShodanConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = f"{self._base_url}{endpoint}"
@@ -158,7 +170,9 @@ class ShodanConnector(BaseConnector):
                 **kwargs,
             )
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, format_connection_error(e)), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, format_connection_error(e)), resp_json
+            )
 
         return self._process_response(r, action_result)
 
@@ -168,7 +182,9 @@ class ShodanConnector(BaseConnector):
 
         self.save_progress("Connecting to endpoint {}".format(self._base_url + "/api-info"))
 
-        ret_val, response = self._make_rest_call("/api-info", action_result, params=None, headers=None)
+        ret_val, response = self._make_rest_call(
+            "/api-info", action_result, params=None, headers=None
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Test Connectivity Failed.")
@@ -190,7 +206,9 @@ class ShodanConnector(BaseConnector):
 
         url_param["history"] = param.get("history", False)
         url_param["minify"] = param.get("minify", False)
-        ret_val, response = self._make_rest_call(f"/shodan/host/{ip}", action_result, params=url_param, headers=None)
+        ret_val, response = self._make_rest_call(
+            f"/shodan/host/{ip}", action_result, params=url_param, headers=None
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Some error occurred")
@@ -207,7 +225,9 @@ class ShodanConnector(BaseConnector):
         url_param["query"] = param["query"]
         url_param["facets"] = param.get("facets", "")
 
-        ret_val, response = self._make_rest_call("/shodan/host/count", action_result, params=url_param, headers=None)
+        ret_val, response = self._make_rest_call(
+            "/shodan/host/count", action_result, params=url_param, headers=None
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Some error occurred")
@@ -240,7 +260,9 @@ class ShodanConnector(BaseConnector):
         url_param["minify"] = param.get("minify", True)
 
         # make rest call
-        ret_val, response = self._make_rest_call("/shodan/host/search", action_result, params=url_param, headers=None)
+        ret_val, response = self._make_rest_call(
+            "/shodan/host/search", action_result, params=url_param, headers=None
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Some error occurred")
@@ -261,7 +283,9 @@ class ShodanConnector(BaseConnector):
         if not is_valid_search_parameter(parameter_to_search):
             return action_result.set_status(phantom.APP_ERROR, "Invalid search parameter")
 
-        ret_val, response = self._make_rest_call(f"/shodan/host/search/{parameter_to_search}", action_result, params=None, headers=None)
+        ret_val, response = self._make_rest_call(
+            f"/shodan/host/search/{parameter_to_search}", action_result, params=None, headers=None
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Some error occurred")
@@ -278,7 +302,9 @@ class ShodanConnector(BaseConnector):
 
         url_param = {}
         url_param["query"] = param["query"]
-        ret_val, response = self._make_rest_call("/shodan/host/search/tokens", action_result, params=url_param, headers=None)
+        ret_val, response = self._make_rest_call(
+            "/shodan/host/search/tokens", action_result, params=url_param, headers=None
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Some error occurred")
@@ -292,7 +318,9 @@ class ShodanConnector(BaseConnector):
         self.save_progress(f"In action handler for: {self.get_action_identifier()}")
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        ret_val, response = self._make_rest_call("/shodan/ports", action_result, params=None, headers=None)
+        ret_val, response = self._make_rest_call(
+            "/shodan/ports", action_result, params=None, headers=None
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Some error occurred")
@@ -311,7 +339,9 @@ class ShodanConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         # make rest call
-        ret_val, response = self._make_rest_call("/shodan/protocols", action_result, params=None, headers=None)
+        ret_val, response = self._make_rest_call(
+            "/shodan/protocols", action_result, params=None, headers=None
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Some error occurred")
@@ -576,7 +606,9 @@ def main():
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
@@ -609,7 +641,9 @@ def main():
             headers["Referer"] = login_url
 
             print("Logging into Platform to get the session id")
-            r2 = requests.post(login_url, verify=verify, timeout=SHODAN_DEFAULT_TIMEOUT, data=data, headers=headers)
+            r2 = requests.post(
+                login_url, verify=verify, timeout=SHODAN_DEFAULT_TIMEOUT, data=data, headers=headers
+            )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
             print("Unable to get session id from the platform. Error: " + str(e))
