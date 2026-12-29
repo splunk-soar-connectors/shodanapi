@@ -12,7 +12,6 @@ from shodan_consts import (
     should_verify_server_cert,
 )
 
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
