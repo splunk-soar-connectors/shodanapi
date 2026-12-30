@@ -31,7 +31,7 @@ from phantom.base_connector import BaseConnector
 # External dependencies
 from shodan import APIError, Shodan
 
-from shodan_consts import *
+import shodan_consts as consts
 
 
 class RetVal(tuple):
@@ -166,12 +166,13 @@ class ShodanConnector(BaseConnector):
             r = request_func(
                 url,
                 # auth=(username, password),  # basic authentication
-                verify=should_verify_server_cert(config),
+                verify=consts.should_verify_server_cert(config),
                 **kwargs,
             )
         except Exception as e:
             return RetVal(
-                action_result.set_status(phantom.APP_ERROR, format_connection_error(e)), resp_json
+                action_result.set_status(phantom.APP_ERROR, consts.format_connection_error(e)),
+                resp_json,
             )
 
         return self._process_response(r, action_result)
@@ -280,7 +281,7 @@ class ShodanConnector(BaseConnector):
 
         parameter_to_search = param["parameter_to_search"]
 
-        if not is_valid_search_parameter(parameter_to_search):
+        if not consts.is_valid_search_parameter(parameter_to_search):
             return action_result.set_status(phantom.APP_ERROR, "Invalid search parameter")
 
         ret_val, response = self._make_rest_call(
@@ -586,8 +587,8 @@ class ShodanConnector(BaseConnector):
         optional_config_name = config.get('optional_config_name')
         """
 
-        self._base_url = SHODAN_BASE_URL
-        self._api_key = config.get(SHODAN_API_KEY)
+        self._base_url = consts.SHODAN_BASE_URL
+        self._api_key = config.get(consts.SHODAN_API_KEY)
         self._api = Shodan(self._api_key)
 
         return phantom.APP_SUCCESS
@@ -628,7 +629,7 @@ def main():
             login_url = ShodanConnector._get_phantom_base_url() + "/login"
 
             print("Accessing the Login page")
-            r = requests.get(login_url, verify=verify, timeout=SHODAN_DEFAULT_TIMEOUT)
+            r = requests.get(login_url, verify=verify, timeout=consts.SHODAN_DEFAULT_TIMEOUT)
             csrftoken = r.cookies["csrftoken"]
 
             data = dict()
@@ -642,7 +643,11 @@ def main():
 
             print("Logging into Platform to get the session id")
             r2 = requests.post(
-                login_url, verify=verify, timeout=SHODAN_DEFAULT_TIMEOUT, data=data, headers=headers
+                login_url,
+                verify=verify,
+                timeout=consts.SHODAN_DEFAULT_TIMEOUT,
+                data=data,
+                headers=headers,
             )
             session_id = r2.cookies["sessionid"]
         except Exception as e:
