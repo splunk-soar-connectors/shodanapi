@@ -57,7 +57,7 @@ class ConnectionErrorTest(unittest.TestCase):
             RuntimeError(f"request failed: https://api.shodan.io/api-info?key={credential_value}")
         )
 
-        self.assertNotIn(credential_value, message)
+        assert (credential_value) not in (message)
         assert (message) == ("Error Connecting to server. Details: RuntimeError")
 
 
