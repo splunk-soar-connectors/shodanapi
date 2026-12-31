@@ -58,7 +58,7 @@ class ConnectionErrorTest(unittest.TestCase):
         )
 
         self.assertNotIn(credential_value, message)
-        self.assertEqual(message, "Error Connecting to server. Details: RuntimeError")
+        assert (message) == ("Error Connecting to server. Details: RuntimeError")
 
 
 if __name__ == "__main__":
