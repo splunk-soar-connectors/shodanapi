@@ -1,7 +1,7 @@
 # Shodan
 
 Publisher: Splunk Community <br>
-Connector Version: 1.0.3 <br>
+Connector Version: 1.1.0 <br>
 Product Vendor: Shodan <br>
 Product Name: Shodan Search Engine <br>
 Minimum Product Version: 7.0.0
