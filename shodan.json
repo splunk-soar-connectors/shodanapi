@@ -7,7 +7,7 @@
     "logo": "shodan.svg",
     "logo_dark": "shodan_dark.svg",
     "product_name": "Shodan Search Engine",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "contributors": [
@@ -20,7 +20,7 @@
     "utctime_updated": "2026-07-20T18:35:57.004707Z",
     "package_name": "phantom_shodan",
     "main_module": "shodan_connector.py",
-    "min_phantom_version": "6.0.2",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "fips_compliant": false,
     "configuration": {

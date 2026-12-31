@@ -4,7 +4,7 @@ Publisher: Splunk Community <br>
 Connector Version: 1.0.3 <br>
 Product Vendor: Shodan <br>
 Product Name: Shodan Search Engine <br>
-Minimum Product Version: 6.0.2
+Minimum Product Version: 7.0.0
 
 This app integrates with the Shodan Search engine. It supports search and on-demand scanning APIs
 
