@@ -1,4 +1,4 @@
-# File: shodan_connector.py
+# This source file is shodan_connector.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
@@ -165,7 +165,6 @@ class ShodanConnector(BaseConnector):
         try:
             r = request_func(
                 url,
-                # auth=(username, password),  # basic authentication
                 verify=consts.should_verify_server_cert(config),
                 **kwargs,
             )

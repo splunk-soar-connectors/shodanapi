@@ -1,4 +1,4 @@
-# File: shodan_consts.py
+# This source file is shodan_consts.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
