@@ -17,12 +17,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 class SearchParameterValidationTest(unittest.TestCase):
     def test_allows_only_documented_search_parameters(self):
-        self.assertTrue(is_valid_search_parameter("facets"))
-        self.assertTrue(is_valid_search_parameter("filters"))
+        assert is_valid_search_parameter("facets")
+        assert is_valid_search_parameter("filters")
 
     def test_rejects_path_traversal(self):
-        self.assertFalse(is_valid_search_parameter("../../api-info"))
-        self.assertFalse(is_valid_search_parameter("facets/../../account/profile"))
+        assert not is_valid_search_parameter("../../api-info")
+        assert not is_valid_search_parameter("facets/../../account/profile")
 
     def test_manifest_values_match_runtime_allowlist(self):
         manifest = json.loads((REPO_ROOT / "shodan.json").read_text())
@@ -30,9 +30,9 @@ class SearchParameterValidationTest(unittest.TestCase):
             action for action in manifest["actions"] if action["identifier"] == "search_parameter"
         )
 
-        self.assertEqual(
-            set(action["parameters"]["parameter_to_search"]["value_list"]),
-            SHODAN_ALLOWED_SEARCH_PARAMETERS,
+        assert (
+            set(action["parameters"]["parameter_to_search"]["value_list"])
+            == SHODAN_ALLOWED_SEARCH_PARAMETERS
         )
 
 
@@ -40,13 +40,13 @@ class TLSVerificationTest(unittest.TestCase):
     def test_manifest_enables_server_certificate_verification_by_default(self):
         manifest = json.loads((REPO_ROOT / "shodan.json").read_text())
 
-        self.assertTrue(manifest["configuration"]["verify_server_cert"]["default"])
+        assert manifest["configuration"]["verify_server_cert"]["default"]
 
     def test_missing_configuration_defaults_to_verification(self):
-        self.assertTrue(should_verify_server_cert({}))
+        assert should_verify_server_cert({})
 
     def test_explicit_opt_out_is_preserved(self):
-        self.assertFalse(should_verify_server_cert({"verify_server_cert": False}))
+        assert not should_verify_server_cert({"verify_server_cert": False})
 
 
 class ConnectionErrorTest(unittest.TestCase):
